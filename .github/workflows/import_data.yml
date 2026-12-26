@@ -1,0 +1,75 @@
+# Copies the large data files of the note from the working repository
+# https://github.com/uekijun46/Weber_class_number into a release of this repository:
+# the range files of p^n in {29, 3^4} (releases of the working repository) and
+# the branches k53-data, k59-data, k125-data (residues, logs and search output of the long runs).
+# Run once by hand (workflow_dispatch).
+name: import data from the working repository
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SRC: uekijun46/Weber_class_number
+      TAG: data-2026-12
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the range files
+        run: |
+          set -euo pipefail
+          mkdir -p out k29 k3_4
+          gh release download k29_1-rows-45395343409 --repo "$SRC" --dir k29 --pattern 'rows_*.txt.gz'
+          gh release download k3_4-rows-45339096699 --repo "$SRC" --dir k3_4 --pattern 'rows_*.txt.gz'
+          gh release download k3_4-rows-45339615023 --repo "$SRC" --dir k3_4 --pattern 'rows_*.txt.gz'
+          ls k29 | wc -l; ls k3_4 | wc -l
+
+      - name: Check the range files against the checksums in step1/data
+        run: |
+          set -euo pipefail
+          bad=0; n=0
+          for d in k29 k3_4; do
+            for f in $d/rows_*.txt.gz; do
+              b=$(basename "$f" .txt.gz)
+              want=$(cut -d' ' -f1 "step1/data/$d/$b.sha256")
+              got=$(gunzip -c "$f" | sha256sum | cut -d' ' -f1)
+              n=$((n+1))
+              if [ "$want" != "$got" ]; then echo "MISMATCH $f"; bad=$((bad+1)); fi
+            done
+          done
+          echo "checked $n range files, mismatches: $bad"
+          test "$bad" -eq 0
+
+      - name: Pack the range files and the data branches
+        run: |
+          set -euo pipefail
+          tar cf out/k29_range_files.tar -C k29 .
+          tar cf out/k3_4_range_files.tar -C k3_4 .
+          git init -q src
+          for b in k53-data k59-data k125-data; do
+            git -C src fetch -q --depth 1 "https://github.com/$SRC" "$b"
+            git -C src archive --format=tar.gz --prefix="$b/" -o "../out/$b.tar.gz" FETCH_HEAD
+            echo "$b $(git -C src rev-parse FETCH_HEAD)" >> out/source_commits.txt
+          done
+          (cd out && sha256sum *.tar *.tar.gz source_commits.txt > SHA256SUMS_data.txt)
+          ls -l out; cat out/source_commits.txt
+
+      - name: Create the release
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'EOF'
+          Large data files for the note "Class number one for some layers of cyclotomic Z_p-extensions of Q".
+
+          - `k29_range_files.tar`, `k3_4_range_files.tar`: the range files of Proposition 4.4 for p^n = 29 and 3^4 (gzip files `rows_A_B.txt.gz`); the SHA-256 of each decompressed file is in `step1/data/k29/` and `step1/data/k3_4/`, and this was checked when the release was made.
+          - `k53-data.tar.gz`, `k59-data.tar.gz`, `k125-data.tar.gz`: the contents of the branches of the same names of the working repository https://github.com/uekijun46/Weber_class_number (residues and logs of step (c), and the search output from which the certificates were made); `source_commits.txt` gives the commits.
+          - `SHA256SUMS_data.txt`: the SHA-256 of these files.
+
+          Copied from the working repository by the workflow `.github/workflows/import_data.yml`.
+          EOF
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "Data files (December 2026)" --notes-file notes.md out/*
