@@ -34,7 +34,7 @@ The C programs in `step3/` are compiled with `gcc -O2 -o luf luf.c -lm` (and the
 
 On December 26, 2026, the commands below were run again from a fresh copy of these files (Python 3.13, python-flint 0.9.0, two cores).
 In the tables, "yes" means that the output agrees with the note; the times are wall-clock times on one core.
-The long computations were not run again; their records are in `records/` and on the data branches (see "Large files and long computations").
+The long computations were not run again; their records are in `records/` and in the release `data-2026-12` (see "Large files and long computations").
 
 ### Step 1: principal prime ideals
 
@@ -81,8 +81,8 @@ python3 det_np.py dense.pkl combine SET OUT...               # CRT, checked agai
 python3 det_np.py dense.pkl gcd nmdet_*_set*.txt             # PASS if the gcd is a power of p
 ```
 
-For p^n = 59, steps (a)(b) were run again here: the remaining matrix `dense.pkl` and the list of primes `primes.txt` have the SHA-256 checksums recorded on the branch `k59-data` (`k59cert/dense/`).
-The residues Nm(det C_i) mod l of step (c) were not computed again (they took many GitHub Actions jobs); from the stored residues (`k59cert/res/`), `det_np.py ... combine` and `det_np.py ... gcd` were run again and gave the two integers of the note (48,686 and 50,453 digits, the same SHA-256 as `k59cert/combine/`) and gcd 1.
+For p^n = 59, steps (a)(b) were run again here: the remaining matrix `dense.pkl` and the list of primes `primes.txt` have the SHA-256 checksums recorded in `k59-data.tar.gz` of the release `data-2026-12` (`k59cert/dense/`).
+The residues Nm(det C_i) mod l of step (c) were not computed again (they took many GitHub Actions jobs); from the stored residues (`k59cert/res/` in `k59-data.tar.gz`), `det_np.py ... combine` and `det_np.py ... gcd` were run again and gave the two integers of the note (48,686 and 50,453 digits, the same SHA-256 as `k59cert/combine/`) and gcd 1.
 
 For p^n = 5³, `span_fast_n.py data/k125/cert.txt --rows 4,400 --rows-protect 2 --stop-density 0.5 --dump d.npz` and `det_np_n.py d.npz info|res|final` play the same roles.
 The programs in `step1/export/` made the certificates for p^n ∈ {53, 59, 5³} from the output of the searches; they are not part of the proof.
@@ -126,9 +126,11 @@ The SHA-256 checksums of the three largest certificates (Remark 4.13 of the note
 
 ## Large files and long computations
 
-- The range files of p^n ∈ {29, 3⁴} (about 500 MB) are attachments of the releases `k29_1-rows-45395343409`, `k3_4-rows-45339096699` and `k3_4-rows-45339615023` of the working repository https://github.com/uekijun46/Weber_class_number; their checksums are in `step1/data/k29/rows_*.sha256` and `step1/data/k3_4/rows_*.sha256`.
-- The residues, the integers Nm(det C_i) and the logs of the long runs (step (c) for p^n ∈ {53, 59, 5³}, `luf`, `luf3`) are on the branches `k53-data`, `k59-data` and `k125-data` of the working repository https://github.com/uekijun46/Weber_class_number (folders `k53cert/`, `k59cert/`, `k125cert/` and `k125data/`), together with the search output from which the certificates were made.
-- The folder `records/` contains the results of the long runs of step 1 (c) (the integers Nm(det C_i), the gcd checks, and the job logs), so that they can be read without the data branches.
+The large data files are in the release `data-2026-12` of this repository (https://github.com/uekijun46/class-number-one/releases/tag/data-2026-12), with their SHA-256 in `SHA256SUMS_data.txt` there.
+
+- `k29_range_files.tar` and `k3_4_range_files.tar` (about 180 MB and 490 MB): the range files of p^n ∈ {29, 3⁴}, as gzip files `rows_A_B.txt.gz`. The SHA-256 of each decompressed file is in `step1/data/k29/rows_*.sha256` and `step1/data/k3_4/rows_*.sha256`; this was checked for all 162 files when the release was made.
+- `k53-data.tar.gz`, `k59-data.tar.gz` and `k125-data.tar.gz`: the residues, the integers Nm(det C_i) and the logs of the long runs (step (c) for p^n ∈ {53, 59, 5³}, `luf`, `luf3`; folders `k53cert/`, `k59cert/`, `k125cert/` and `k125data/`), together with the search output from which the certificates were made. They are the branches of the same names of the working repository https://github.com/uekijun46/Weber_class_number; `source_commits.txt` in the release gives the commits.
+- The folder `records/` contains the results of the long runs of step 1 (c) (the integers Nm(det C_i), the gcd checks, and the job logs), so that they can be read without unpacking the release.
 
 ## Layout
 
@@ -144,6 +146,7 @@ step2/           bounds by the identity of Friedman (friedman/ for p^n <= 59, fr
 step3/           the criterion with cyclotomic units (lu1.py, luf.c, luf3.c, ...), and outputs
 checks/          the outputs of the runs of December 26, 2026 listed above
 records/         the records of the earlier long runs (step 1 (c) for 53, 59, 5³)
+.github/         the workflow that made the release data-2026-12 from the working repository
 ```
 
 ## Changes from the working repository
