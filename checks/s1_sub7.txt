@@ -1,0 +1,4 @@
+$ python3 subfields.py 7 2
+k_{7^1}: degree 7, discriminant 7^12, h < 4.8022 (c=5), least possible class number > 1: 8  =>  h = 1
+VERDICT: PASS  (every proper subfield of k_{7^2} has class number 1)
+exit 0 time 1s

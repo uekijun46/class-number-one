@@ -1,0 +1,1 @@
+# luf p=53 [3, 100000000): ell = 1 mod 53 checked 110771, FAIL 0, checksum(sum R mod 2^64) 425467658366301949; tries: 1:110771

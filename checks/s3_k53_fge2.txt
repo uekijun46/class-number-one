@@ -1,0 +1,3 @@
+B = 1e+11: 2^52 = 4503599627370496 >= B; odd ell != 53 with f >= 2 and ell^f < B: 528
+FAIL none
+exit 0 time 135s

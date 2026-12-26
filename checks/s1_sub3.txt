@@ -1,0 +1,6 @@
+$ python3 subfields.py 3 4
+k_{3^1}: degree 3, discriminant 3^4, h < 1.3455 (c=2), least possible class number > 1: 4  =>  h = 1
+k_{3^2}: degree 9, discriminant 3^22, h < 1.3314 (c=3), least possible class number > 1: 19  =>  h = 1
+k_{3^3}: degree 27, discriminant 3^94, h < 5.9601 (c=8), least possible class number > 1: 109  =>  h = 1
+VERDICT: PASS  (every proper subfield of k_{3^4} has class number 1)
+exit 0 time 1s

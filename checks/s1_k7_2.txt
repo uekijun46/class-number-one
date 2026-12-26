@@ -1,0 +1,11 @@
+$ python3 verify.py data/k7_2/cert_k7_2.txt
+lattice block: the primes above 19 are principal (8 elements)
+rows verified: 29834; split primes proved principal: 29835 (largest 59529496693)
+field k_{7^2}: degree 49, discriminant 7^138, least possible class number > 1 (rank theorem, given class number 1 for proper subfields, p excluded by Iwasawa): 197
+c=60: integral <= 1.2660224223, prime sum >= 1.3962035757, B >= 0.0220461, h < 196.8913
+c=80: integral <= 1.2651137825, prime sum >= 1.4113091085, B >= 0.0380603, h < 152.0639
+c=100: integral <= 1.2646927462, prime sum >= 1.4184096767, B >= 0.0455819, h < 158.7142
+c=150: integral <= 1.2642766179, prime sum >= 1.4254912948, B >= 0.0530797, h < 204.4427
+c=200: integral <= 1.2641309048, prime sum >= 1.4279861396, B >= 0.0557202, h < 259.6723
+VERDICT: PASS  (h < 152.0639 < 197)
+exit 0 time 10s

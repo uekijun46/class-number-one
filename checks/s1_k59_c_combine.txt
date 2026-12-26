@@ -1,0 +1,7 @@
+set 1: |Nm det| has 48686 digits (28943 primes, 4 extra residues agree)
+set 2: |Nm det| has 50453 digits (29493 primes, 4 extra residues agree)
+gcd = 1
+PASS: the gcd is a power of p
+exit 0 time 175s
+74b8de72ce4c31785f5333d43efd325821dc2335f6bd1dc694913dacd0856044  nmdet_43d0976ce56222f5_set1.txt
+dd0fc3c7a7a650e08f630f799c8cf2608e9807b8ec47b6a59b562d002effb053  nmdet_43d0976ce56222f5_set2.txt
