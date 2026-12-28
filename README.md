@@ -137,6 +137,7 @@ The large data files are in the release `data-2026-12` of this repository (https
 ```
 README.md        this file
 LICENSE          MIT License
+CITATION.cff     how to cite
 SHA256SUMS       checksums of all files
 paper/           the current draft of the note (PDF)
 step1/           verifiers (verify.py, aggregate.py, subfields.py, span.py, span_fast*.py, det_np*.py, ...)

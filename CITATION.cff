@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these programs or certificates, please cite the note below."
+title: "class-number-one: programs and certificates for the note 'Class number one for some layers of cyclotomic Z_p-extensions of Q'"
+authors:
+  - family-names: Ueki
+    given-names: Jun
+    affiliation: "Department of Mathematics, Ochanomizu University"
+repository-code: "https://github.com/uekijun46/class-number-one"
+license: MIT
+date-released: 2026-12-28
+preferred-citation:
+  type: unpublished
+  title: "Class number one for some layers of cyclotomic Z_p-extensions of Q"
+  authors:
+    - family-names: Ueki
+      given-names: Jun
+  year: 2026
+  notes: "Draft; paper/class_number_one.pdf in this repository."
