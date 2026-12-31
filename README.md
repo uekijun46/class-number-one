@@ -94,7 +94,7 @@ The programs in `step1/export/` made the certificates for p^n ∈ {53, 59, 5³} 
 
 | p^n | program | command | time | run again |
 |---|---|---|---|---|
-| 23, 29, 7², 3⁴ | inequality of Miller, in `step1/aggregate.py` and `step1/verify.py` | (step 1) | (step 1) | yes |
+| 23, 29, 7², 3⁴ | Miller's inequality, in `step1/aggregate.py` and `step1/verify.py` | (step 1) | (step 1) | yes |
 | 31, …, 47 | `step2/friedman/bound.py` | `python3 bound.py 31 ../../step1/data/k31/span_primes.txt 1` | 0.5–2 min | yes |
 | 53, 59 | `step2/friedman/bound.py` | `python3 bound.py 53 1e6 156567/2500000,398679/100000,-2373/2500` | 70 s | yes |
 | 5³ | `step2/friedman_k125/bound.py` | `python3 bound.py 125 1e7 PSI12` (the coefficients of ψ₁₂ in the note) | 3 min | yes |
@@ -144,7 +144,7 @@ paper/           the current draft of the note (PDF)
 step1/           verifiers (verify.py, aggregate.py, subfields.py, span.py, span_fast*.py, det_np*.py, ...)
 step1/data/      certificates: k23, k29, k7_2, k3_4, k31, k37, k41, k43, k47, k53, k59, k125
 step1/export/    programs that made certificates from search output (not part of the proof)
-step2/           bounds by the identity of Friedman (friedman/ for p^n <= 59, friedman_k125/ for 5^3), and outputs
+step2/           bounds by the Friedman's identity (friedman/ for p^n <= 59, friedman_k125/ for 5^3), and outputs
 step3/           the criterion with cyclotomic units (lu1.py, luf.c, luf3.c, ...), and outputs
 checks/          the outputs of the runs of December 26, 2026 listed above
 records/         the records of the earlier long runs (step 1 (c) for 53, 59, 5³)
