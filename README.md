@@ -2,9 +2,8 @@
 
 This repository contains the programs and the certificates for the computations in the note
 
-> Jun Ueki, *Class number one for some layers of cyclotomic ℤ_p-extensions of ℚ* (draft, December 2026).
+> Jun Ueki, *Class number one for some layers of cyclotomic ℤ_p-extensions of ℚ*, preprint, December 2026.
 
-A PDF of the current draft is in `paper/`.
 For each of the eleven prime powers p^n in Theorem 1.1 of the note, the note shows that the layer k_{p^n} of degree p^n of the cyclotomic ℤ_p-extension of ℚ has class number 1, without assuming the generalized Riemann hypothesis (GRH).
 The same programs also give a second proof for p^n = 23, which was proved earlier by Chakkour and Kim (see the note).
 Each proof has three steps, and the folders follow them.
@@ -17,7 +16,7 @@ Each proof has three steps, and the folders follow them.
 
 As in Section 1.1 of the note, a *certificate* is a list of elements of the ring of integers used in step 1, and a *verifier* is a program that checks a certificate.
 
-**Status.** Draft, not peer reviewed. The programs were written and audited with Claude (Anthropic) under the direction of the author; the note states what was audited.
+**Status.** The note is a preprint and is not peer reviewed. The programs were written and audited with Claude (Anthropic) under the direction of the author; the reports of the audits are the files `docs/audit_*.md` of the working repository https://github.com/uekijun46/Weber_class_number (branch `chat/2026-12-24` at the time of this release), and `docs/recomputed.md` there states what the audits computed again and what they did not.
 
 ## Requirements
 
@@ -115,7 +114,7 @@ The outputs quoted in Table 4 of the note are in `step2/friedman/out/`.
 
 ## Checksums
 
-The SHA-256 checksums of the three largest certificates (Remark 4.13 of the note) are
+The SHA-256 checksums of the certificates for p^n ∈ {53, 59, 5³} (Remark 4.13 of the note) are
 
 ```
 83daf04c443412375f9822c04f689ecd30351e389daf142b41827b5f625c6045  step1/data/k53/cert.txt
@@ -140,11 +139,10 @@ README.md        this file
 LICENSE          MIT License
 CITATION.cff     how to cite
 SHA256SUMS       checksums of all files
-paper/           the current draft of the note (PDF)
 step1/           verifiers (verify.py, aggregate.py, subfields.py, span.py, span_fast*.py, det_np*.py, ...)
 step1/data/      certificates: k23, k29, k7_2, k3_4, k31, k37, k41, k43, k47, k53, k59, k125
 step1/export/    programs that made certificates from search output (not part of the proof)
-step2/           bounds by the Friedman's identity (friedman/ for p^n <= 59, friedman_k125/ for 5^3), and outputs
+step2/           bounds by Friedman's identity (friedman/ for p^n <= 59, friedman_k125/ for 5^3), and outputs
 step3/           the criterion with cyclotomic units (lu1.py, luf.c, luf3.c, ...), and outputs
 checks/          the outputs of the runs of December 26, 2026 listed above
 records/         the records of the earlier long runs (step 1 (c) for 53, 59, 5³)

@@ -1,13 +1,20 @@
 cff-version: 1.2.0
 message: "If you use these programs or certificates, please cite the note below."
 title: "class-number-one: programs and certificates for the note 'Class number one for some layers of cyclotomic Z_p-extensions of Q'"
+abstract: "Programs and certificates for the computer-assisted proofs, without the generalized Riemann hypothesis, that the layers of degree 29, 31, 37, 41, 43, 47, 7^2, 53, 59, 3^4 and 5^3 of the cyclotomic Z_p-extensions of Q have class number 1."
+type: software
+version: "1.0.0"
+date-released: 2026-12-31
 authors:
   - family-names: Ueki
     given-names: Jun
     affiliation: "Department of Mathematics, Ochanomizu University"
 repository-code: "https://github.com/uekijun46/class-number-one"
 license: MIT
-date-released: 2026-12-28
+keywords:
+  - "Weber's class number problem"
+  - "cyclotomic Z_p-extension"
+  - "class number"
 preferred-citation:
   type: unpublished
   title: "Class number one for some layers of cyclotomic Z_p-extensions of Q"
@@ -15,4 +22,4 @@ preferred-citation:
     - family-names: Ueki
       given-names: Jun
   year: 2026
-  notes: "Draft; paper/class_number_one.pdf in this repository."
+  notes: "Preprint."
