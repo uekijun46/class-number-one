@@ -4,6 +4,7 @@ This repository contains the programs and the certificates for the computations 
 
 > Jun Ueki, *Class number one for some layers of cyclotomic ℤ_p-extensions of ℚ*, preprint, December 2026.
 
+A PDF of the note is in `paper/`.
 For each of the eleven prime powers p^n in Theorem 1.1 of the note, the note shows that the layer k_{p^n} of degree p^n of the cyclotomic ℤ_p-extension of ℚ has class number 1, without assuming the generalized Riemann hypothesis (GRH).
 The same programs also give a second proof for p^n = 23, which was proved earlier by Chakkour and Kim (see the note).
 Each proof has three steps, and the folders follow them.
@@ -139,6 +140,7 @@ README.md        this file
 LICENSE          MIT License
 CITATION.cff     how to cite
 SHA256SUMS       checksums of all files
+paper/           the note (PDF)
 step1/           verifiers (verify.py, aggregate.py, subfields.py, span.py, span_fast*.py, det_np*.py, ...)
 step1/data/      certificates: k23, k29, k7_2, k3_4, k31, k37, k41, k43, k47, k53, k59, k125
 step1/export/    programs that made certificates from search output (not part of the proof)
